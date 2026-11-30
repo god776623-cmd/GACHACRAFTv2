@@ -7,6 +7,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract Zip
         run: unzip -o *.zip
+      - name: Fix Java Lambda Error
+        run: |
+          python3 -c '
+          p = "GachaCraft/src/main/java/com/gachacraft/GachaCraft.java"
+          s = open(p).read()
+          s = s.replace("slots.removeIf(i->i<0||i>=size||i==sellSlot||i==cancelSlot);", "final int fSell=sellSlot, fCancel=cancelSlot; slots.removeIf(i->i<0||i>=size||i==fSell||i==fCancel);")
+          open(p, "w").write(s)
+          '
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
