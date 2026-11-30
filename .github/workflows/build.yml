@@ -19,5 +19,3 @@ jobs:
         with:
           name: GachaCraft-Plugin
           path: GachaCraft/target/*.jar
-
-          
