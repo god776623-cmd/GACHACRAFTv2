@@ -1,28 +1,32 @@
 name: Build One Piece Plugin
 
-on: [push, workflow_dispatch]
+on:
+push:
+workflow_dispatch:
 
 jobs:
 build:
 runs-on: ubuntu-latest
 
 steps:
-  - uses: actions/checkout@v4
+  - name: Checkout repository
+    uses: actions/checkout@v4
 
-  - name: Extract Zip
+  - name: Extract source ZIP
     run: unzip -o OnePiece-source.zip
 
-  - name: Set up JDK 25
+  - name: Set up Java 25
     uses: actions/setup-java@v4
     with:
       java-version: '25'
-      distribution: 'temurin'
-      cache: maven
+      distribution: temurin
 
-  - name: Build with Maven
-    run: cd OnePiece && mvn clean package
+  - name: Build plugin
+    run: |
+      cd OnePiece
+      mvn clean package
 
-  - name: Upload JAR
+  - name: Upload plugin JAR
     uses: actions/upload-artifact@v4
     with:
       name: OnePiece-Plugin
